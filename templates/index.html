@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stock Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">&#9650;</span>
+          <span class="logo-text">StockPulse</span>
+        </div>
+        <div class="search-bar">
+          <input id="tickerInput" type="text" placeholder="Search ticker (AAPL, TSLA, NVDA...)" autocomplete="off" />
+          <button id="searchBtn" onclick="loadStock()">Search</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <div class="quick-row">
+        <span class="quick-label">Popular:</span>
+        <div class="quick-chips">
+          <button onclick="quickLoad('AAPL')">AAPL</button>
+          <button onclick="quickLoad('TSLA')">TSLA</button>
+          <button onclick="quickLoad('MSFT')">MSFT</button>
+          <button onclick="quickLoad('NVDA')">NVDA</button>
+          <button onclick="quickLoad('GOOGL')">GOOGL</button>
+          <button onclick="quickLoad('AMZN')">AMZN</button>
+          <button onclick="quickLoad('META')">META</button>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error-box" style="display:none;"></div>
+      <div id="loadingBox" class="loading-box" style="display:none;">
+        <div class="spinner"></div> Fetching market data...
+      </div>
+
+      <div id="dashboard" style="display:none;">
+
+        <div class="stock-header">
+          <div>
+            <div class="stock-name" id="stockName"></div>
+            <div class="stock-meta" id="stockMeta"></div>
+          </div>
+          <div class="price-block">
+            <div class="price" id="stockPrice"></div>
+            <div class="change-badge" id="changeBadge"></div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Open</div>
+            <div class="metric-value" id="mOpen">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Day High</div>
+            <div class="metric-value" id="mHigh">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Day Low</div>
+            <div class="metric-value" id="mLow">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">52W High</div>
+            <div class="metric-value" id="m52H">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">52W Low</div>
+            <div class="metric-value" id="m52L">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Market Cap</div>
+            <div class="metric-value" id="mCap">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Volume</div>
+            <div class="metric-value" id="mVol">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Prev Close</div>
+            <div class="metric-value" id="mPrev">—</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="chart-top">
+            <span class="chart-title">Price History</span>
+            <div class="range-tabs">
+              <button class="range-btn active" onclick="setRange('1mo', this)">1M</button>
+              <button class="range-btn" onclick="setRange('3mo', this)">3M</button>
+              <button class="range-btn" onclick="setRange('6mo', this)">6M</button>
+              <button class="range-btn" onclick="setRange('1y', this)">1Y</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="priceChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">&#9654;</div>
+        <p>Enter a stock ticker above to get started</p>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      Built with Python Flask + Yahoo Finance API &nbsp;·&nbsp; StockPulse Dashboard
+    </footer>
+
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
