@@ -22,7 +22,7 @@ def get_quote(ticker):
         data = fetch_yahoo(ticker.upper())
         result = data["chart"]["result"][0]
         meta = result["meta"]
-
+        
         quote = {
             "ticker": ticker.upper(),
             "name": meta.get("longName") or meta.get("shortName") or ticker.upper(),
@@ -81,3 +81,6 @@ def get_history(ticker):
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+
